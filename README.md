@@ -87,6 +87,9 @@ yolov8-human-detection/
 ├── yolo.py             # Live webcam detection
 ├── image_count.py      # Image detection and counting
 ├── requirements.txt    # Python dependencies
+├── .gitignore          # Local and generated files
+├── docs/
+│   └── architecture.svg
 └── README.md
 ```
 
