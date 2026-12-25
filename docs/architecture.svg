@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420">
+<rect width="900" height="420" rx="18" fill="#101827"/>
+<g font-family="Arial,sans-serif" text-anchor="middle">
+<text x="450" y="42" fill="#fff" font-size="25" font-weight="bold">YOLOv8 Human Detection &amp; Counting</text>
+<text x="450" y="68" fill="#a9b8cb" font-size="15">Project architecture — image and webcam modes</text>
+<g fill="#1e293b" stroke="#4b607a" stroke-width="2">
+<rect x="25" y="115" width="145" height="105" rx="12"/><rect x="210" y="115" width="145" height="105" rx="12"/><rect x="395" y="115" width="145" height="105" rx="12"/><rect x="580" y="115" width="145" height="105" rx="12"/><rect x="745" y="115" width="130" height="105" rx="12"/>
+</g>
+<g fill="#fff" font-size="15" font-weight="bold"><text x="97" y="148">Input</text><text x="282" y="148">OpenCV</text><text x="467" y="148">YOLOv8 nano</text><text x="652" y="148">Filter people</text><text x="810" y="148">Count</text></g>
+<g fill="#a9b8cb" font-size="13"><text x="97" y="174">Image or</text><text x="97" y="193">webcam</text><text x="282" y="174">Read image /</text><text x="282" y="193">capture frame</text><text x="467" y="174">Model inference</text><text x="467" y="193">yolov8n.pt</text><text x="652" y="174">Class ID 0</text><text x="652" y="193">Confidence ≥ 0.5</text><text x="810" y="174">Per image</text><text x="810" y="193">or frame</text></g>
+<g stroke="#67e8f9" stroke-width="3" fill="none"><path d="M170 168h38m-8 -7 8 7 -8 7"/><path d="M355 168h38m-8 -7 8 7 -8 7"/><path d="M540 168h38m-8 -7 8 7 -8 7"/><path d="M725 168h18m-8 -7 8 7 -8 7"/><path d="M810 220v30H450v28m-7 -8 7 8 7 -8"/></g>
+<rect x="250" y="280" width="400" height="92" rx="12" fill="#173a35" stroke="#5eead4" stroke-width="2"/>
+<text x="450" y="308" fill="#fff" font-size="16" font-weight="bold">Annotated output</text><text x="450" y="333" fill="#b6e7df" font-size="14">Bounding boxes + confidence + human count</text><text x="450" y="353" fill="#b6e7df" font-size="13">Webcam: FPS • Image: save output.jpg</text>
+<text x="450" y="398" fill="#a9b8cb" font-size="12">Illustrative workflow, not an actual detection screenshot</text>
+</g></svg>
