@@ -11,6 +11,12 @@ A Python computer vision project that detects and counts people in images and li
 - Adjustable confidence threshold
 - Save annotated image results
 
+## Architecture
+
+![YOLOv8 human detection architecture](docs/architecture.svg)
+
+The diagram shows how an input image or webcam frame is processed, how person detections are filtered and counted, and how the annotated result is displayed. It is an architecture illustration, not a screenshot from a test run.
+
 ## How it works
 
 ```text
