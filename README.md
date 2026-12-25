@@ -1,37 +1,97 @@
-# yolov8-human-detection
-Real-time human detection and counting system using YOLOv8. Supports webcam-based surveillance and image-based human counting using deep learning.
-# 🚁 Real-Time Human Detection & Counting using YOLOv8
+# YOLOv8 Human Detection and Counting
 
-This project implements a real-time human detection and counting system using YOLOv8 (Ultralytics).  
-It supports both:
+A Python computer vision project that detects and counts people in images and live webcam video using YOLOv8 and OpenCV.
 
-- 🎥 Webcam-based live human detection
-- 🖼 Image-based human counting
+## Features
 
-The system detects people in a frame and displays the total number of humans detected.
+- Real-time webcam human detection
+- Human counting in still images
+- Bounding boxes and confidence percentages
+- Live FPS display in webcam mode
+- Adjustable confidence threshold
+- Save annotated image results
 
----
+## How it works
 
-## 📌 Features
+```text
+Input image / webcam
+        |
+        v
+OpenCV frame capture
+        |
+        v
+YOLOv8 nano inference
+        |
+        v
+Filter person class (COCO class 0)
+        |
+        v
+Draw bounding boxes and display count
+```
 
-- Real-time human detection using YOLOv8
-- Frame-wise human counting
-- Bounding box visualization
-- Image-based human counting
-- Clean and modular Python implementation
-- Virtual environment support
+## Requirements
 
----
-
-## 🧠 Technologies Used
-
-- Python 3.11
-- OpenCV
+- Python 3.10 or newer
 - Ultralytics YOLOv8
-- PyTorch
-- NumPy
-- Pillow (PIL)
+- OpenCV
+- Webcam for live detection
 
----
+## Installation
 
-## 📂 Project Structure
+```bash
+git clone https://github.com/Siddardhapoldasu/yolov8-human-detection.git
+cd yolov8-human-detection
+python -m pip install -r requirements.txt
+```
+
+The pretrained `yolov8n.pt` model is downloaded automatically on the first run if it is not already available.
+
+## Run the project
+
+### Webcam detection
+
+```bash
+python yolo.py
+```
+
+Press **Q** to quit. To select another camera:
+
+```bash
+python yolo.py --camera 1
+```
+
+### Image detection
+
+```bash
+python image_count.py test.jpg
+```
+
+The script displays the annotated image, prints the human count, and saves it as `output.jpg` by default.
+
+To choose the output file or confidence threshold:
+
+```bash
+python image_count.py test.jpg --output results/detection.jpg --conf 0.6
+```
+
+## Project structure
+
+```text
+yolov8-human-detection/
+├── yolo.py             # Live webcam detection
+├── image_count.py      # Image detection and counting
+├── requirements.txt    # Python dependencies
+└── README.md
+```
+
+## Counting logic
+
+The model detects objects belonging to the COCO person class (ID 0). The scripts count the detections that pass the confidence threshold in each image or video frame.
+
+This is a **frame-wise count**, not unique-person tracking. The same person can appear in multiple consecutive frames. FPS depends on the hardware and inference speed.
+
+## Troubleshooting
+
+- If the camera cannot open, try `--camera 1` or close other applications using the webcam.
+- If an image cannot be read, provide its correct path.
+- Use `opencv-python`, not the headless variant, for the display windows.
